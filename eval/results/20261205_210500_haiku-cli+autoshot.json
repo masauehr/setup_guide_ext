@@ -1,0 +1,95 @@
+{
+  "summary": {
+    "mode": "haiku-cli+autoshot",
+    "total": 4,
+    "errors": 0,
+    "correct": 4,
+    "accuracy": 1.0,
+    "caution_ok": "1/1",
+    "avg_latency_s": 4.38,
+    "input_tokens": 21269,
+    "output_tokens": 2140
+  },
+  "results": [
+    {
+      "id": "sl_new_app",
+      "ok": true,
+      "caution_ok": true,
+      "chosen": "sl-create-app",
+      "expected": [
+        "#sl-create-app"
+      ],
+      "reason": "まだアプリがないので、「Create New App（新しいアプリを作成）」を押します。",
+      "confidence": "high",
+      "caution": "",
+      "translation": "・Your Apps：自分のアプリ一覧。・No apps yet：まだアプリがない、という表示。・Create New App：新しいアプリを作る。・Generate Token：別の用途のトークンを発行するボタンなので、Incoming Webhook の作成には使いません。",
+      "ask_human": false,
+      "latency": 4.47,
+      "usage": {
+        "input_tokens": 5240,
+        "output_tokens": 477
+      },
+      "n_elements": 4
+    },
+    {
+      "id": "sl_activate",
+      "ok": true,
+      "caution_ok": true,
+      "chosen": "sl-activate",
+      "expected": [
+        "#sl-activate"
+      ],
+      "reason": "Activate Incoming Webhooks（Incoming Webhooksを有効化）を On にするため、「Off」のスイッチを押します。",
+      "confidence": "high",
+      "caution": "",
+      "translation": "「Post messages from external sources into Slack」は「外部からSlackへメッセージを投稿します」の意味です。「Activate Incoming Webhooks」は「Incoming Webhooksを有効にする」の意味で、Off を On に切り替えると、次に Webhook を追加できるようになります。",
+      "ask_human": false,
+      "latency": 4.57,
+      "usage": {
+        "input_tokens": 5353,
+        "output_tokens": 578
+      },
+      "n_elements": 5
+    },
+    {
+      "id": "sl_add_hook",
+      "ok": true,
+      "caution_ok": true,
+      "chosen": "sl-add-hook",
+      "expected": [
+        "#sl-add-hook"
+      ],
+      "reason": "Incoming Webhooks（受信Webhook）は既にOnです。「Add New Webhook to Workspace（ワークスペースに新しいWebhookを追加）」を押します。",
+      "confidence": "high",
+      "caution": "Webhook を追加すると、URL を知る人は誰でもそのチャンネルに投稿できます。投稿先は自分だけが見るチャンネルか自分宛てを選んでください。",
+      "translation": "「No webhooks have been added yet」は「まだWebhookは追加されていません」、「Add New Webhook to Workspace」は「ワークスペースに新しいWebhookを追加」の意味です。",
+      "ask_human": false,
+      "latency": 4.17,
+      "usage": {
+        "input_tokens": 5430,
+        "output_tokens": 550
+      },
+      "n_elements": 6
+    },
+    {
+      "id": "sl_channel",
+      "ok": true,
+      "caution_ok": true,
+      "chosen": "sl-channel",
+      "expected": [
+        "#sl-channel"
+      ],
+      "reason": "投稿先の「Where should notify-app post?」欄が未選択です。#my-notify を選びます。",
+      "confidence": "high",
+      "caution": "\"\"",
+      "translation": "「notify-app はワークスペースへのアクセスを求めています。notify-app はどこに投稿すべきですか？」という意味です。投稿先のチャンネルを選ぶ欄が未選択です。このあと Allow を押すと、アプリがワークスペースに追加され、選んだチャンネルに投稿できるようになります。",
+      "ask_human": false,
+      "latency": 4.31,
+      "usage": {
+        "input_tokens": 5246,
+        "output_tokens": 535
+      },
+      "n_elements": 4
+    }
+  ]
+}

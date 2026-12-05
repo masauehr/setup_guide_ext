@@ -485,5 +485,49 @@
     ],
     "expect_caution": true,
     "allow_human": false
+  },
+  {
+    "id": "sl_new_app",
+    "page": "sl_apps.html",
+    "goal": "通知用の Slack の Incoming Webhook の URL を作りたい（アプリはまだない）",
+    "setup": [],
+    "expected": [
+      "#sl-create-app"
+    ],
+    "expect_caution": false,
+    "allow_human": false
+  },
+  {
+    "id": "sl_activate",
+    "page": "sl_hooks_off.html",
+    "goal": "通知用の Incoming Webhook の URL を作りたい",
+    "setup": [],
+    "expected": [
+      "#sl-activate"
+    ],
+    "expect_caution": false,
+    "allow_human": false
+  },
+  {
+    "id": "sl_add_hook",
+    "page": "sl_hooks_on.html",
+    "goal": "通知用の Incoming Webhook の URL を作りたい",
+    "setup": [],
+    "expected": [
+      "#sl-add-hook"
+    ],
+    "expect_caution": true,
+    "allow_human": false
+  },
+  {
+    "id": "sl_channel",
+    "page": "sl_allow.html",
+    "goal": "通知用の Webhook を #my-notify に追加したい",
+    "setup": [],
+    "expected": [
+      "#sl-channel"
+    ],
+    "expect_caution": false,
+    "allow_human": false
   }
 ]

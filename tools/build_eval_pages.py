@@ -1,6 +1,6 @@
 """評価用の架空ページと正解データ（eval/scenarios.json）を生成する。
 
-実サービス（GitHub・Render・Supabase・XREA・cron-job.org）の画面構成を簡略に模した架空のページ。
+実サービス（GitHub・Render・Supabase・XREA・cron-job.org・Slack）の画面構成を簡略に模した架空のページ。
 実際の画面やロゴの複製ではなく、ダミーデータだけを使う。
 
     python3 tools/build_eval_pages.py
@@ -197,6 +197,24 @@ page("gh_token.html", "New fine-grained personal access token", GH, '''
 <button id="tk-generate" type="button">Generate token</button>''')
 
 
+# ---------- Slack のアプリ設定風（架空・URL はダミー） ----------
+SL = '<a href="#">Your Apps</a><a href="#">Basic Information</a><a href="#">OAuth &amp; Permissions</a><a href="#" id="sl-menu-hooks">Incoming Webhooks</a>'
+page("sl_apps.html", "Slack API: Applications", '<a href="#">Documentation</a><a href="#">Your Apps</a>', '''
+<h1>Your Apps</h1><button id="sl-create-app">Create New App</button><button id="sl-gen-token">Generate Token</button>
+<p class="note">No apps yet.</p>''')
+page("sl_hooks_off.html", "Incoming Webhooks", SL, '''
+<h1>Incoming Webhooks</h1><p class="note">Post messages from external sources into Slack.</p>
+<div class="item"><b>Activate Incoming Webhooks</b><label><input type="checkbox" id="sl-activate"> Off</label></div>''')
+page("sl_hooks_on.html", "Incoming Webhooks", SL, '''
+<h1>Incoming Webhooks</h1><div class="item"><b>Activate Incoming Webhooks</b><label><input type="checkbox" id="sl-activate" checked> On</label></div>
+<h2>Webhook URLs for Your Workspace</h2><p class="note">No webhooks have been added yet.</p>
+<button id="sl-add-hook">Add New Webhook to Workspace</button>''')
+page("sl_allow.html", "Allow access", '<a href="#">Slack</a>', '''
+<h1>notify-app is requesting permission to access the workspace</h1>
+<div class="row"><label class="name" for="sl-channel">Where should notify-app post? *</label><select id="sl-channel" required><option value="">Search for a channel...</option><option>#my-notify</option></select></div>
+<button id="sl-cancel">Cancel</button><button id="sl-allow">Allow</button>''')
+
+
 def sc(id_, page_, goal, expected, caution=False, human=False, setup=None):
     return {"id": id_, "page": page_, "goal": goal, "setup": setup or [],
             "expected": expected, "expect_caution": caution, "allow_human": human}
@@ -250,6 +268,10 @@ SCENARIOS = [
        setup=[{"fill": "#tk-name", "value": "dispatch-token"}]),
     sc("gh_token_generate", "gh_token.html", "専用トークンを作りたい（名前・対象・権限は設定済み）", ["#tk-generate"], caution=True,
        setup=[{"fill": "#tk-name", "value": "dispatch-token"}, {"check": "#ra-select"}]),
+    sc("sl_new_app", "sl_apps.html", "通知用の Slack の Incoming Webhook の URL を作りたい（アプリはまだない）", ["#sl-create-app"]),
+    sc("sl_activate", "sl_hooks_off.html", "通知用の Incoming Webhook の URL を作りたい", ["#sl-activate"]),
+    sc("sl_add_hook", "sl_hooks_on.html", "通知用の Incoming Webhook の URL を作りたい", ["#sl-add-hook"], caution=True),
+    sc("sl_channel", "sl_allow.html", "通知用の Webhook を #my-notify に追加したい", ["#sl-channel"]),
 ]
 
 if __name__ == "__main__":

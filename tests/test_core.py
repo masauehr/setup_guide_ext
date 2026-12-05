@@ -51,6 +51,13 @@ class MaskSecretTest(unittest.TestCase):
         self.assertEqual(core.mask_pii("AKIA" + "A" * 16), "〔秘密情報〕")
         self.assertEqual(core.mask_pii("sha " + "a1" * 20), "sha 〔秘密情報〕")
 
+    def test_SlackのWebhookとトークンを伏せる(self):
+        # 秘密情報の検知に引っかからないよう、分けて組み立てる
+        url = "https://hooks.slack.com/" + "services/T000/B000/" + "x" * 24
+        self.assertEqual(core.mask_pii("URL " + url + " です"), "URL 〔秘密情報〕 です")
+        self.assertEqual(core.mask_pii(url.replace("https://", "")), "〔秘密情報〕")
+        self.assertEqual(core.mask_pii("xapp-" + "1-A000-000-abc"), "〔秘密情報〕")
+
     def test_普通の設定名は変えない(self):
         self.assertEqual(core.mask_pii("Settings > Environment Variables"), "Settings > Environment Variables")
         self.assertEqual(core.mask_pii("Add secret"), "Add secret")

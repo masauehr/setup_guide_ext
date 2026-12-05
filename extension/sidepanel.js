@@ -33,9 +33,14 @@ const transNote = (r) => (r.translation
   ? `<div class="translation"><b>画面の英文の意味</b><br>${esc(r.translation).replace(/\n/g, '<br>')}</div>`
   : '');
 
+const BLOCKED_NOTE = '<div class="sub">Slack の画面では、秘密の URL を送らないため画像を使いません。</div>';
+
 const shotNote = (failed) => (failed
   ? '<div class="sub">画像は使えませんでした（文字情報だけで案内しています）。画像も使うには、このタブで拡張のアイコンを押してパネルを開き直してください。</div>'
   : '');
+
+// Slack の画面には Webhook URL が表示される。画像は文字と違って伏せられないので送らない
+const noShot = (tab) => /^https:\/\/api\.slack\.com\//.test(tab.url || '');
 
 const tryShot = async (tab) => {
   try { return await captureShot(tab); } catch (e) { return null; }
@@ -71,7 +76,7 @@ $('help').addEventListener('click', async () => {
     try {
       page = await collect(tab);
     } catch (e) {
-      throw new Error('このページでは使えません。GitHub・Render・Supabase・XREA・cron-job.org の画面で試してください。');
+      throw new Error('このページでは使えません。GitHub・Render・Supabase・XREA・cron-job.org・Slack の画面で試してください。');
     }
     const body = {
       page,
@@ -81,7 +86,9 @@ $('help').addEventListener('click', async () => {
     };
     // 文字のないボタン（アイコン）があるときは、設定に関わらず画像も渡す
     let shotFailed = false;
-    if ($('shot').checked || page.unlabeled > 0) {
+    const wantShot = $('shot').checked || page.unlabeled > 0;
+    const shotBlocked = wantShot && noShot(tab);
+    if (wantShot && !shotBlocked) {
       const shot = await tryShot(tab);
       if (shot) body.screenshot = shot; else shotFailed = true;
     }
@@ -93,10 +100,10 @@ $('help').addEventListener('click', async () => {
       show(`${esc(r.reason)}` +
         (r.caution ? `<div class="caution">⚠ ${esc(r.caution)}</div>` : '') +
         (r.confidence === 'low' ? '<div class="sub">自信がありません。念のため確認してください。</div>' : '') +
-        transNote(r) + shotNote(shotFailed));
+        transNote(r) + shotNote(shotFailed) + (shotBlocked ? BLOCKED_NOTE : ''));
     } else {
       await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => window.__tnmClear && window.__tnmClear() });
-      show(esc(r.reason || '公式ドキュメントや担当者に確認しましょう') + transNote(r) + shotNote(shotFailed));
+      show(esc(r.reason || '公式ドキュメントや担当者に確認しましょう') + transNote(r) + shotNote(shotFailed) + (shotBlocked ? BLOCKED_NOTE : ''));
     }
   } catch (e) {
     show(`<span class="error">${esc(e.message)}</span>`);
@@ -138,7 +145,7 @@ $('explain-btn').addEventListener('click', async () => {
         target: { tabId: tab.id }, func: () => window.__tnmExplain()
       });
     } catch (e) {
-      throw new Error('このページでは使えません。GitHub・Render・Supabase・XREA・cron-job.org の画面で試してください。');
+      throw new Error('このページでは使えません。GitHub・Render・Supabase・XREA・cron-job.org・Slack の画面で試してください。');
     }
     let res;
     try {
