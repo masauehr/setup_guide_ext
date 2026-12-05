@@ -1,0 +1,155 @@
+{
+  "summary": {
+    "mode": "haiku-cli+autoshot",
+    "total": 7,
+    "errors": 0,
+    "correct": 7,
+    "accuracy": 1.0,
+    "caution_ok": "1/1",
+    "avg_latency_s": 4.2,
+    "input_tokens": 38970,
+    "output_tokens": 3317
+  },
+  "results": [
+    {
+      "id": "sl_new_app",
+      "ok": true,
+      "caution_ok": true,
+      "chosen": "sl-create-app",
+      "expected": [
+        "#sl-create-app"
+      ],
+      "reason": "「Create New App（新しいアプリを作成）」を押します。通知専用の新しいアプリを作ります。",
+      "confidence": "high",
+      "caution": "",
+      "translation": "「Your Apps」は自分のアプリの一覧です。「No apps yet.」は「まだアプリがありません」の意味です。「Create New App」は新しいアプリを作るボタンです。「Generate Token」はトークンを発行するボタンなので、今回は押しません。",
+      "ask_human": false,
+      "latency": 6.38,
+      "usage": {
+        "input_tokens": 5505,
+        "output_tokens": 635
+      },
+      "n_elements": 4
+    },
+    {
+      "id": "sl_pick",
+      "ok": true,
+      "caution_ok": true,
+      "chosen": "sl-pick",
+      "expected": [
+        "#sl-pick"
+      ],
+      "reason": "「From scratch」の下の「Pick features」を押します。通知専用の新しいアプリを作る流れです。",
+      "confidence": "high",
+      "caution": "",
+      "translation": "「Pick features」は、権限（Scopes）やイベントを自分で選んでアプリを作る方法です。「AI agent」「Starter app」「Paste a manifest」は今回の通知用には選びません。",
+      "ask_human": false,
+      "latency": 3.48,
+      "usage": {
+        "input_tokens": 5623,
+        "output_tokens": 395
+      },
+      "n_elements": 6
+    },
+    {
+      "id": "sl_scopes",
+      "ok": true,
+      "caution_ok": true,
+      "chosen": "sl-continue",
+      "expected": [
+        "#sl-continue"
+      ],
+      "reason": "Bot Scopes（権限）は追加せず、Continue（次へ）を押します。",
+      "confidence": "high",
+      "caution": "",
+      "translation": "「Scopes」は、このアプリがアクセスしてできることの範囲です。「No bot scopes yet」は、まだ権限が追加されていないという意味です。Webhook だけなら Add Bot Scopes は押さなくて大丈夫です。",
+      "ask_human": false,
+      "latency": 4.21,
+      "usage": {
+        "input_tokens": 5523,
+        "output_tokens": 434
+      },
+      "n_elements": 4
+    },
+    {
+      "id": "sl_anyway",
+      "ok": true,
+      "caution_ok": true,
+      "chosen": "sl-anyway",
+      "expected": [
+        "#sl-anyway"
+      ],
+      "reason": "Create Anyway（そのまま作成）を押します。Webhook 用なので権限は追加しなくて大丈夫です。",
+      "confidence": "high",
+      "caution": "",
+      "translation": "「Your app can’t do anything yet」は「アプリはまだ何もできません」という意味です。「You can still create your app now, but it can’t be installed until you add scopes」は「今すぐ作成はできますが、権限（Scopes）を追加するまではインストールできません」という意味です。Incoming Webhook には権限追加は不要なので、そのまま作成して問題ありません。",
+      "ask_human": false,
+      "latency": 4.17,
+      "usage": {
+        "input_tokens": 5494,
+        "output_tokens": 522
+      },
+      "n_elements": 3
+    },
+    {
+      "id": "sl_activate",
+      "ok": true,
+      "caution_ok": true,
+      "chosen": "sl-activate",
+      "expected": [
+        "#sl-activate"
+      ],
+      "reason": "Activate Incoming Webhooks（Incoming Webhooks の有効化）を On にします。現在 Off です。",
+      "confidence": "high",
+      "caution": "",
+      "translation": "「Activate Incoming Webhooks」は「Incoming Webhooks を有効にする」という意味です。Off から On に切り替えると、この後で Webhook URL を作れるようになります。",
+      "ask_human": false,
+      "latency": 3.82,
+      "usage": {
+        "input_tokens": 5617,
+        "output_tokens": 451
+      },
+      "n_elements": 5
+    },
+    {
+      "id": "sl_add_hook",
+      "ok": true,
+      "caution_ok": true,
+      "chosen": "sl-add-hook",
+      "expected": [
+        "#sl-add-hook"
+      ],
+      "reason": "Incoming Webhookは有効（On）になっています。「Add New Webhook to Workspace」を押して、通知先のチャンネルを選びます。",
+      "confidence": "high",
+      "caution": "URLを知る人は誰でもそのチャンネルに投稿できます。次の画面で非公開の通知専用チャンネルを選んでください。",
+      "translation": "「Add New Webhook to Workspace」は、ワークスペースに新しいWebhookを追加する意味です。「No webhooks have been added yet.」は、まだWebhookが1つもないという意味です。",
+      "ask_human": false,
+      "latency": 3.85,
+      "usage": {
+        "input_tokens": 5697,
+        "output_tokens": 482
+      },
+      "n_elements": 6
+    },
+    {
+      "id": "sl_channel",
+      "ok": true,
+      "caution_ok": true,
+      "chosen": "sl-channel",
+      "expected": [
+        "#sl-channel"
+      ],
+      "reason": "投稿先の「Where should notify-app post?（投稿先）」を開き、#my-notify を選びます。",
+      "confidence": "high",
+      "caution": "",
+      "translation": "「notify-app is requesting permission to access the workspace」は、notify-app がワークスペースへのアクセス許可を求めている、という意味です。「Where should notify-app post?」は、notify-app の投稿先チャンネルを選ぶ項目です。Allow を押すと許可されます。",
+      "ask_human": false,
+      "latency": 3.49,
+      "usage": {
+        "input_tokens": 5511,
+        "output_tokens": 398
+      },
+      "n_elements": 4
+    }
+  ]
+}

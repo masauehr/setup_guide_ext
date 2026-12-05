@@ -498,6 +498,39 @@
     "allow_human": false
   },
   {
+    "id": "sl_pick",
+    "page": "sl_new_modal.html",
+    "goal": "通知用の Slack の Incoming Webhook の URL を作りたい",
+    "setup": [],
+    "expected": [
+      "#sl-pick"
+    ],
+    "expect_caution": false,
+    "allow_human": false
+  },
+  {
+    "id": "sl_scopes",
+    "page": "sl_scopes.html",
+    "goal": "通知用の Incoming Webhook の URL を作りたい（アプリ作成の途中）",
+    "setup": [],
+    "expected": [
+      "#sl-continue"
+    ],
+    "expect_caution": false,
+    "allow_human": false
+  },
+  {
+    "id": "sl_anyway",
+    "page": "sl_anyway.html",
+    "goal": "通知用の Incoming Webhook の URL を作りたい（アプリ作成の最後）",
+    "setup": [],
+    "expected": [
+      "#sl-anyway"
+    ],
+    "expect_caution": false,
+    "allow_human": false
+  },
+  {
     "id": "sl_activate",
     "page": "sl_hooks_off.html",
     "goal": "通知用の Incoming Webhook の URL を作りたい",

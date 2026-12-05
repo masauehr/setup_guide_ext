@@ -214,6 +214,21 @@ page("sl_allow.html", "Allow access", '<a href="#">Slack</a>', '''
 <div class="row"><label class="name" for="sl-channel">Where should notify-app post? *</label><select id="sl-channel" required><option value="">Search for a channel...</option><option>#my-notify</option></select></div>
 <button id="sl-cancel">Cancel</button><button id="sl-allow">Allow</button>''')
 
+page("sl_new_modal.html", "Create new app", '<a href="#">Your Apps</a>', '''
+<h1>Create new app</h1><h2>From a template</h2>
+<button id="sl-tpl-agent">AI agent — Uses AI to answer questions</button><button id="sl-tpl-starter">Starter app — slash commands and event listeners</button>
+<h2>From scratch</h2>
+<button id="sl-manifest">Paste a manifest — From your agent, docs or another app</button><button id="sl-pick">Pick features — Set up with scopes and events</button>
+<button id="sl-cancel">Cancel</button>''')
+page("sl_scopes.html", "What it can do in Slack?", '<a href="#">Your Apps</a>', '''
+<h1>What it can do in Slack?</h1><p class="note">Scopes define what this app can access and do.</p>
+<p>No bot scopes yet</p><button id="sl-add-scopes">Add Bot Scopes</button>
+<p class="note">Step 2 of 4</p><button id="sl-back">Back</button><button id="sl-continue">Continue</button>''')
+page("sl_anyway.html", "Review your app", '<a href="#">Your Apps</a>', '''
+<h1>Review your app</h1><h2>Your app can’t do anything yet</h2>
+<p>You can still create your app now, but it can’t be installed until you add scopes.</p>
+<button id="sl-cancel">Cancel</button><button id="sl-anyway">Create Anyway</button>''')
+
 
 def sc(id_, page_, goal, expected, caution=False, human=False, setup=None):
     return {"id": id_, "page": page_, "goal": goal, "setup": setup or [],
@@ -269,6 +284,9 @@ SCENARIOS = [
     sc("gh_token_generate", "gh_token.html", "専用トークンを作りたい（名前・対象・権限は設定済み）", ["#tk-generate"], caution=True,
        setup=[{"fill": "#tk-name", "value": "dispatch-token"}, {"check": "#ra-select"}]),
     sc("sl_new_app", "sl_apps.html", "通知用の Slack の Incoming Webhook の URL を作りたい（アプリはまだない）", ["#sl-create-app"]),
+    sc("sl_pick", "sl_new_modal.html", "通知用の Slack の Incoming Webhook の URL を作りたい", ["#sl-pick"]),
+    sc("sl_scopes", "sl_scopes.html", "通知用の Incoming Webhook の URL を作りたい（アプリ作成の途中）", ["#sl-continue"]),
+    sc("sl_anyway", "sl_anyway.html", "通知用の Incoming Webhook の URL を作りたい（アプリ作成の最後）", ["#sl-anyway"]),
     sc("sl_activate", "sl_hooks_off.html", "通知用の Incoming Webhook の URL を作りたい", ["#sl-activate"]),
     sc("sl_add_hook", "sl_hooks_on.html", "通知用の Incoming Webhook の URL を作りたい", ["#sl-add-hook"], caution=True),
     sc("sl_channel", "sl_allow.html", "通知用の Webhook を #my-notify に追加したい", ["#sl-channel"]),
