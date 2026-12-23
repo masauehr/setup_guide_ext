@@ -18,7 +18,7 @@ API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2023-06-01"
 MODELS = {
     "haiku": "claude-haiku-5-5",
-    "sonnet": "claude-sonnet-5-5",
+    "sonnet": "claude-sonnet-5-6",
 }
 
 SYSTEM_PROMPT = """あなたは GitHub、Render（dashboard.render.com）、Supabase（supabase.com/dashboard）、XREA（xrea.com の管理画面。レンタルサーバー）、cron-job.org（console.cron-job.org。指定した URL を定期的に呼び出す無料の cron サービス）、Slack（api.slack.com のアプリ設定画面）の設定画面を案内するアシスタントです。利用者は開発者本人で、画面を見ながら「次にどこを操作すればよいか」を1手ずつ知りたいと考えています。
